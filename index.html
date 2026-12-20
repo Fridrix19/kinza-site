@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>КинZa — грузинская кухня на Комендантском и Чкаловском</title>
+<meta name="description" content="Семейное кафе грузинской кухни КинZa в Петербурге: хинкали, хачапури, блюда на мангале. Пр. Комендантский, 31 к.1 и пр. Чкаловский, 8. Обеды по будням 680 ₽, банкеты от 3000 ₽ на гостя.">
+<meta name="theme-color" content="#f4f0e8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%230e5c3e'/%3E%3Cpath fill='%23f4f0e8' d='M16 6c1.6 2.4 1.6 5 0 7.4-1.6-2.4-1.6-5 0-7.4Zm-7 5c2.9.2 5 1.7 6 4.3-2.9-.2-5-1.7-6-4.3Zm14 0c-1 2.6-3.1 4.1-6 4.3 1-2.6 3.1-4.1 6-4.3ZM15.3 16h1.4v10h-1.4z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f4f0e8; --paper2:#ebe5d9; --ink:#1c1a16; --ink2:#4a463e; --mut:#7a7468;
+  --line:rgba(28,26,22,.14); --green:#0e5c3e; --green-h:#0b4c33; --deep:#15211b;
+  --dl:rgba(244,240,232,.16); --dmut:rgba(244,240,232,.66);
+  --s:"Cormorant", Georgia, serif; --f:"Manrope", system-ui, sans-serif;
+  --edge:clamp(20px,4vw,72px); --hh:76px; --e:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:var(--hh);-webkit-text-size-adjust:100%}
+html,body{overflow-x:clip}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--f);-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.wrap{max-width:1520px;margin:0 auto;padding:0 var(--edge)}
+.S,.facts b,.bq b,.mi-h b,.extra b,.set{font-variant-numeric:lining-nums}
+.S{font-family:var(--s);font-weight:500;line-height:1.02;letter-spacing:-.01em}
+.ar{width:.75em;height:.75em;margin-left:.5em;flex:none;fill:none;stroke:currentColor;stroke-width:1.6}
+.k{display:flex;align-items:center;gap:14px;font-size:14px;font-weight:600;color:var(--green)}
+.k::before{content:"";width:28px;height:1px;background:currentColor}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 28px;border-radius:26px;font:600 15px/1 var(--f);white-space:nowrap;transition:background-color .2s var(--e),color .2s var(--e),border-color .2s var(--e)}
+.btn-g{background:var(--green);color:var(--paper)}
+.btn-g:hover{background:var(--green-h)}
+.btn-o{border:1px solid var(--line);color:var(--ink)}
+.btn-o:hover{border-color:var(--ink)}
+.btn-w{background:var(--paper);color:var(--ink)}
+.btn-w:hover{background:#fff}
+.btn-ow{border:1px solid var(--dl);color:var(--paper)}
+.btn-ow:hover{border-color:var(--paper)}
+.lnk{display:inline-flex;align-items:center;font-weight:600;border-bottom:1px solid currentColor;padding-bottom:3px}
+.lnk:hover{color:var(--green)}
+
+/* шапка */
+.hd{position:sticky;top:0;z-index:50;height:var(--hh);background:rgba(244,240,232,.94);backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid var(--line)}
+.hd-in{height:100%;display:flex;align-items:center;gap:40px}
+.logo img{height:30px;width:auto}
+.nav{display:flex;gap:clamp(20px,2.6vw,40px);margin-left:auto;font-size:15px;font-weight:500}
+.nav a{color:var(--ink2);transition:color .2s var(--e)}
+.nav a:hover{color:var(--ink)}
+.hd .btn{height:44px;padding:0 22px}
+.burger{display:none;width:44px;height:44px;flex-direction:column;justify-content:center;gap:7px;padding:0 11px;margin-right:-11px}
+.burger i{display:block;height:1.5px;background:var(--ink);transition:transform .25s var(--e)}
+
+/* первый экран */
+.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,96px);align-items:center;padding-top:clamp(40px,5vw,80px);padding-bottom:clamp(48px,5vw,80px)}
+h1{font-size:clamp(52px,6.4vw,112px);margin-top:28px}
+h1 em{font-style:italic;color:var(--green)}
+.lead{margin-top:28px;font-size:clamp(17px,1.3vw,20px);color:var(--ink2);max-width:30em}
+.cta{display:flex;gap:12px;margin-top:40px;flex-wrap:wrap}
+.hero-v{position:relative;aspect-ratio:4/5;max-height:calc(100vh - var(--hh) - 80px);width:100%;border-radius:clamp(160px,18vw,320px) clamp(160px,18vw,320px) 0 0;overflow:hidden;background:var(--paper2)}
+.hero-v video,.hero-v img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-v figcaption{position:absolute;left:20px;bottom:20px;background:var(--paper);color:var(--ink);font-size:13px;font-weight:600;padding:8px 14px;border-radius:18px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts>*{padding:24px 24px 26px 0}
+.facts>*+*{border-left:1px solid var(--line);padding-left:24px}
+.facts b{display:block;font:500 clamp(30px,2.6vw,42px)/1 var(--s)}
+.facts span{display:block;margin-top:10px;font-size:14px;color:var(--mut)}
+
+/* секции */
+.sec{padding:clamp(88px,9vw,152px) 0}
+.sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:40px;align-items:end;margin-bottom:clamp(40px,4.4vw,72px)}
+.sh h2{font-size:clamp(48px,5.4vw,96px);margin-top:20px}
+.sh p{color:var(--ink2)}
+
+/* меню */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:40px}
+.tabs button{height:40px;padding:0 18px;border-radius:20px;border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--ink2);transition:background-color .2s var(--e),color .2s var(--e),border-color .2s var(--e)}
+.tabs button:hover{border-color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.mn{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(32px,4vw,72px);align-items:start}
+.mn-ph{position:sticky;top:calc(var(--hh) + 24px)}
+.mn-ph img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px;transition:opacity .25s var(--e)}
+.mn-ph figcaption{margin-top:12px;font-size:14px;color:var(--mut)}
+.ml{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}
+.mi{padding:20px 0 22px;border-top:1px solid var(--line)}
+.mi-h{display:flex;align-items:baseline;gap:12px}
+.mi-h b{font:600 clamp(22px,1.7vw,26px)/1.15 var(--s)}
+.mi-h i{flex:1;border-bottom:1px dotted rgba(28,26,22,.35);transform:translateY(-5px);min-width:16px}
+.mi-h span{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mi p{margin-top:6px;font-size:14px;line-height:1.5;color:var(--mut)}
+.mn-f{display:flex;gap:28px;flex-wrap:wrap;margin-top:40px;padding-top:28px;border-top:1px solid var(--line);font-size:15px}
+.mn-f small{color:var(--mut);font-size:14px;margin-left:auto}
+
+/* обед */
+.lunch{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);background:var(--paper2);border-radius:6px;overflow:hidden}
+.lunch-tx{padding:clamp(36px,5vw,88px)}
+.lunch-tx h2{font-size:clamp(44px,4.6vw,80px);margin-top:20px}
+.price{display:flex;align-items:baseline;gap:16px;margin-top:32px}
+.price b{font:500 clamp(80px,9vw,160px)/.85 var(--s);color:var(--green);font-variant-numeric:lining-nums;white-space:nowrap}
+.price span{color:var(--mut);font-size:15px}
+.set{display:flex;flex-wrap:wrap;gap:8px 0;margin-top:36px;font:500 clamp(22px,1.8vw,28px)/1.2 var(--s)}
+.set span+span::before{content:"+";color:var(--mut);margin:0 14px}
+.lunch-tx p{margin-top:28px;color:var(--ink2);max-width:34em}
+.lunch-ph{position:relative;min-height:420px}
+.lunch-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* банкеты */
+.dark{background:var(--deep);color:var(--paper)}
+.dark .k{color:#9fc9b2}
+.dark .sh p{color:var(--dmut)}
+.bq-ph{width:100%;aspect-ratio:21/8;object-fit:cover;border-radius:6px}
+.bq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,56px);margin-top:clamp(40px,4vw,64px)}
+.bq>div{border-top:1px solid var(--dl);padding-top:24px}
+.bq b{display:block;font:500 clamp(36px,3.2vw,52px)/1 var(--s)}
+.bq p{margin-top:14px;color:var(--dmut);font-size:16px}
+.bq-c{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:clamp(40px,4vw,64px);padding-top:32px;border-top:1px solid var(--dl)}
+.bq-c span{color:var(--dmut);margin-right:auto;font-size:15px}
+
+/* отзывы */
+.rv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,3.4vw,64px)}
+.rv blockquote p{font:500 clamp(22px,1.8vw,28px)/1.3 var(--s)}
+.rv blockquote p::before{content:"«";color:var(--green)}
+.rv blockquote p::after{content:"»";color:var(--green)}
+.rv cite{display:block;margin-top:20px;font-style:normal;font-size:14px;color:var(--mut)}
+.rv cite b{color:var(--ink);font-weight:600}
+
+/* интерьер */
+.gal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:clamp(140px,13vw,230px);gap:12px}
+.gal img{width:100%;height:100%;object-fit:cover;border-radius:6px}
+.g1{grid-column:1/8;grid-row:span 2}.g2{grid-column:8/13}.g3{grid-column:8/13}
+.g4{grid-column:1/5;grid-row:span 2}.g5{grid-column:5/9;grid-row:span 2}.g6{grid-column:9/13;grid-row:span 2}
+
+/* рестораны */
+.pl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.place{background:var(--paper2);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.place-tx{padding:clamp(28px,3vw,48px)}
+.place h3{font-size:clamp(40px,3.6vw,64px)}
+.place-a{margin-top:16px;font-size:18px;font-weight:500}
+.place-r{margin-top:6px;font-size:14px;color:var(--mut)}
+.place-r b{color:var(--green);font-weight:600}
+.place dl{display:grid;grid-template-columns:auto 1fr;gap:10px 24px;margin-top:28px;padding-top:24px;border-top:1px solid var(--line);font-size:16px}
+.place dt{color:var(--mut)}
+.place dd{font-weight:500;font-variant-numeric:tabular-nums}
+.place dd a:hover{color:var(--green)}
+.place-b{display:flex;gap:10px;margin-top:32px;flex-wrap:wrap}
+.place iframe{display:block;width:100%;height:300px;border:0;margin-top:auto;filter:grayscale(.85) sepia(.12)}
+.extra{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.extra a{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:28px clamp(28px,3vw,48px);border:1px solid var(--line);border-radius:6px;transition:border-color .2s var(--e)}
+.extra a:hover{border-color:var(--ink)}
+.extra b{font:500 clamp(28px,2.4vw,40px)/1 var(--s)}
+.extra span{display:block;margin-top:8px;font-size:15px;color:var(--mut)}
+.extra .ar{width:22px;height:22px}
+.ft{padding:40px 0;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+.ft-in{display:flex;gap:20px 40px;flex-wrap:wrap;align-items:center}
+.ft-in img{height:24px;width:auto}
+.ft-in span:last-child{margin-left:auto}
+
+@media (max-width:1180px){
+  .nav{gap:20px}
+  .ml{grid-template-columns:minmax(0,1fr)}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .facts>:nth-child(3){border-left:0;padding-left:0}
+  .facts>:nth-child(n+3){border-top:1px solid var(--line)}
+}
+@media (max-width:960px){
+  :root{--hh:64px}
+  .logo img{height:26px}
+  .nav{position:fixed;top:var(--hh);left:0;right:0;margin:0;flex-direction:column;gap:0;background:var(--paper);padding:4px var(--edge) 24px;border-bottom:1px solid var(--line);opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .2s var(--e),transform .2s var(--e);font-size:20px}
+  .nav a{padding:14px 0;border-bottom:1px solid var(--line);color:var(--ink)}
+  .nav.open{opacity:1;transform:none;pointer-events:auto}
+  .hd .btn{margin-left:auto}
+  .burger{display:flex}
+  .burger[aria-expanded=true] i:first-child{transform:translateY(4.25px) rotate(45deg)}
+  .burger[aria-expanded=true] i:last-child{transform:translateY(-4.25px) rotate(-45deg)}
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .hero-v{aspect-ratio:4/4.4;max-height:none}
+  .sh{grid-template-columns:minmax(0,1fr);gap:20px}
+  .mn{grid-template-columns:minmax(0,1fr)}
+  .mn-ph{position:static;display:none}
+  .lunch{grid-template-columns:minmax(0,1fr)}
+  .lunch-ph{min-height:0;aspect-ratio:16/10}
+  .bq{grid-template-columns:minmax(0,1fr)}
+  .rv{grid-template-columns:minmax(0,1fr)}
+  .pl,.extra{grid-template-columns:minmax(0,1fr)}
+  .gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto}
+  .gal img{aspect-ratio:4/3;height:auto}
+  .gal>*{grid-column:auto!important;grid-row:auto!important}
+  .gal>:first-child{grid-column:1/-1!important}
+  .gal .g6{display:none}
+}
+@media (max-width:560px){
+  .hd-in{gap:12px}
+  .hd .btn{height:40px;padding:0 16px;font-size:14px}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(var(--edge) * -1) 28px;padding:0 var(--edge);scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{flex:none}
+  .cta{display:grid;grid-template-columns:minmax(0,1fr)}
+  .facts>*{padding:20px 12px 22px 0}
+  .facts>*+*{padding-left:16px}
+  .facts>:nth-child(3){padding-left:0}
+  .bq-c{display:grid;grid-template-columns:minmax(0,1fr)}
+  .place-b{display:grid;grid-template-columns:1fr 1fr}
+  .place-b .btn{padding:0 12px}
+  .bq-ph{aspect-ratio:4/3}
+  .price{flex-direction:column;align-items:flex-start;gap:14px}
+  .price b{font-size:96px}
+  .price br{display:none}
+  .lunch-tx{padding:36px 24px}
+  .ft-in span:last-child{margin-left:0}
+  .mn-f small{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ar" viewBox="0 0 12 12"><path d="M2.5 9.5 9.5 2.5M3.5 2.5h6v6"/></symbol></svg>
+
+<header class="hd">
+  <div class="wrap hd-in">
+    <a class="logo" href="#top" aria-label="КинZa, наверх"><img src="img/logo.svg" alt="КинZa" width="128" height="30"></a>
+    <nav class="nav" id="nav">
+      <a href="#menu">Меню</a><a href="#lunch">Обеды</a><a href="#banquet">Банкеты</a><a href="#places">Рестораны</a><a href="https://dostavka.cafekinza.ru/" target="_blank" rel="noopener">Доставка</a>
+    </nav>
+    <a class="btn btn-g" href="#places">Забронировать стол</a>
+    <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="wrap hero">
+    <div>
+      <p class="k">Семейное кафе грузинской кухни</p>
+      <h1 class="S">Грузинская кухня, к&nbsp;которой <em>возвращаются</em></h1>
+      <p class="lead">Два ресторана — на Комендантском и Чкаловском проспектах. Хинкали ручной лепки, хачапури, мясо и рыба на мангале, домашние десерты.</p>
+      <div class="cta">
+        <a class="btn btn-g" href="#places">Забронировать стол</a>
+        <a class="btn btn-o" href="#menu">Смотреть меню</a>
+      </div>
+    </div>
+    <figure class="hero-v">
+      <video src="img/hero.mp4" poster="img/hero.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Хинкали и хачапури крупным планом"></video>
+          </figure>
+  </section>
+
+  <div class="wrap">
+    <div class="facts">
+      <div><b>2 ресторана</b><span>Комендантский и Чкаловский проспекты</span></div>
+      <div><b>4,9 и 4,8</b><span>рейтинг на Яндекс Картах, 8 500+ оценок</span></div>
+      <div><b>680 ₽</b><span>домашний обед по будням</span></div>
+      <div><b>от 3000 ₽</b><span>банкет на гостя, меню под вас</span></div>
+    </div>
+  </div>
+
+  <section class="sec" id="menu">
+    <div class="wrap">
+      <div class="sh">
+        <div><p class="k">Меню</p><h2 class="S">Что у нас готовят</h2></div>
+        <p>Основные позиции и цены из меню, которое действует сейчас. Полное меню с напитками и десертами — в PDF ниже</p>
+      </div>
+      <div class="tabs" id="tabs" role="tablist" aria-label="Разделы меню"></div>
+      <div class="mn">
+        <figure class="mn-ph"><img id="mnImg" src="img/table.jpg" alt=""><figcaption id="mnCap"></figcaption></figure>
+        <div class="ml" id="ml" role="tabpanel"></div>
+      </div>
+      <div class="mn-f">
+        <a class="lnk" href="https://cafekinza.ru/wp-content/uploads/2026/12/a4_menyu_kinza_09.26.pdf" target="_blank" rel="noopener">Полное меню, PDF <svg class="ar"><use href="#ar"/></svg></a>
+        <a class="lnk" href="https://cafekinza.ru/wp-content/uploads/2026/04/a4_kinza_deserty_04.26.pdf" target="_blank" rel="noopener">Десерты, PDF <svg class="ar"><use href="#ar"/></svg></a>
+        <small>Если у вас аллергия или другие пищевые предпочтения, скажите официанту</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="lunch">
+    <div class="lunch">
+      <div class="lunch-tx">
+        <p class="k">Обеды по будням</p>
+        <h2 class="S">Домашний обед</h2>
+        <div class="price"><b>680 ₽</b><span>с 12:00 до 16:00 <br>на Чкаловском</span></div>
+        <div class="set"><span>Салат</span><span>суп</span><span>горячее</span><span>напиток</span></div>
+        <p>Состав обеда уточняйте у официанта. Нет времени ждать — закажите по телефону перед приходом или возьмите блюда с собой</p>
+      </div>
+      <div class="lunch-ph"><img src="img/odjahuri.jpg" alt="Оджахури в глиняной форме" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="sec dark" id="banquet" style="margin-top:clamp(88px,9vw,152px)">
+    <div class="wrap">
+      <div class="sh">
+        <div><p class="k">Банкеты</p><h2 class="S">Праздник за&nbsp;большим грузинским столом</h2></div>
+        <p>Дни рождения, свадьбы, юбилеи и корпоративы. Готового банкетного меню нет: повара подбирают блюда грузинской и европейской кухни вместе с вами</p>
+      </div>
+      <img class="bq-ph" src="img/banquet2.jpg" alt="Банкетный стол с закусками и вином в зале КинZa" loading="lazy">
+      <div class="bq">
+        <div><b>от 3000 ₽</b><p>ориентировочно на гостя. Банкет можно собрать почти под любой бюджет и вкус</p></div>
+        <div><b>от 3800 ₽</b><p>домашний торт 2 кг к вашему празднику, по предзаказу</p></div>
+        <div><b>без хлопот</b><p>организационные вопросы берём на себя: вы занимаетесь гостями</p></div>
+      </div>
+      <div class="bq-c">
+        <span>Обсудить банкет с администратором</span>
+        <a class="btn btn-w" href="tel:+78129555262">Чкаловский · 955-52-62</a>
+        <a class="btn btn-ow" href="tel:+79110369833">Комендантский · 8 911 036-98-33</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="reviews">
+    <div class="wrap">
+      <div class="sh">
+        <div><p class="k">Отзывы</p><h2 class="S">Что пишут гости</h2></div>
+        <p>Чаще всего про праздники: здесь отмечают дни рождения, свадьбы и юбилеи</p>
+      </div>
+      <div class="rv">
+        <blockquote><p>Отмечали в ресторане на Чкаловском 85-летний юбилей нашей мамочки. Гости были в полном восторге от уютного интерьера, вкуснейшей грузинской еды и домашнего вина</p><cite><b>Светлана Сова</b> · юбилей</cite></blockquote>
+        <blockquote><p>Выбрали ваше заведение, чтобы отметить свадьбу. Сегодня ровно год, как мы создали семью, и мы вновь идём к вам праздновать годовщину</p><cite><b>Валерия Петрухина</b> · свадьба</cite></blockquote>
+        <blockquote><p>Душевно, уютно и по-семейному! Отдельное спасибо официанту Сергею: внимательный, заботливый и с хорошим чувством юмора</p><cite><b>Полина Казакова</b> · день рождения</cite></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="interior">
+    <div class="gal">
+      <img class="g1" src="img/hall.jpg" alt="Зал с плетёными светильниками и живой зеленью" loading="lazy">
+      <img class="g2" src="img/jug.jpg" alt="Глиняный кувшин и цветы на подоконнике" loading="lazy">
+      <img class="g3" src="img/bar.jpg" alt="Барная стойка с плиткой и тарелками на стене" loading="lazy">
+      <img class="g4" src="img/hall3.jpg" alt="Зал с кирпичной стеной и деревянной решёткой" loading="lazy">
+      <img class="g5" src="img/figure.jpg" alt="Фигура в грузинском костюме у кирпичной стены" loading="lazy">
+      <img class="g6" src="img/room.jpg" alt="Накрытый стол в малом зале" loading="lazy">
+    </div>
+  </section>
+
+  <section class="sec" id="places">
+    <div class="wrap">
+      <div class="sh">
+        <div><p class="k">Рестораны</p><h2 class="S">Где нас найти</h2></div>
+        <p>Стол лучше бронировать по телефону нужного ресторана. Там же можно заказать еду с собой</p>
+      </div>
+      <div class="pl">
+        <article class="place">
+          <div class="place-tx">
+            <h3 class="S">на Комендантском</h3>
+            <p class="place-a">пр. Комендантский, 31, корп. 1</p>
+            <p class="place-r"><b>4,8</b> на Яндекс Картах · 3300 оценок · «Хорошее место 2026»</p>
+            <dl>
+              <dt>Часы</dt><dd>12:00 – 00:00, каждый день</dd>
+              <dt>Телефоны</dt><dd><a href="tel:+78123064554">+7 (812) 306-45-54</a><br><a href="tel:+79110369833">+7 (911) 036-98-33</a></dd>
+            </dl>
+            <div class="place-b">
+              <a class="btn btn-g" href="tel:+78123064554">Позвонить</a>
+              <a class="btn btn-o" href="https://yandex.ru/maps/org/1301489847/?mode=routes" target="_blank" rel="noopener">Маршрут <svg class="ar"><use href="#ar"/></svg></a>
+            </div>
+          </div>
+          <iframe title="КинZa на Комендантском на карте" loading="lazy" src="https://yandex.ru/map-widget/v1/?ll=30.245427%2C60.020743&amp;z=16&amp;pt=30.245427%2C60.020743%2Cpm2dgm"></iframe>
+        </article>
+        <article class="place">
+          <div class="place-tx">
+            <h3 class="S">на Чкаловском</h3>
+            <p class="place-a">пр. Чкаловский, 8</p>
+            <p class="place-r"><b>4,9</b> на Яндекс Картах · 5293 оценки</p>
+            <dl>
+              <dt>Часы</dt><dd>11:00 – 23:30, каждый день</dd>
+              <dt>Телефон</dt><dd><a href="tel:+78129555262">+7 (812) 955-52-62</a></dd>
+              <dt>Обеды</dt><dd>по будням, 12:00 – 16:00</dd>
+            </dl>
+            <div class="place-b">
+              <a class="btn btn-g" href="tel:+78129555262">Позвонить</a>
+              <a class="btn btn-o" href="https://yandex.ru/maps/org/72096151138/?mode=routes" target="_blank" rel="noopener">Маршрут <svg class="ar"><use href="#ar"/></svg></a>
+            </div>
+          </div>
+          <iframe title="КинZa на Чкаловском на карте" loading="lazy" src="https://yandex.ru/map-widget/v1/?ll=30.288433%2C59.959378&amp;z=16&amp;pt=30.288433%2C59.959378%2Cpm2dgm"></iframe>
+        </article>
+      </div>
+      <div class="extra">
+        <a href="https://dostavka.cafekinza.ru/" target="_blank" rel="noopener"><div><b>Доставка</b><span>Закажите любимые блюда домой</span></div><svg class="ar"><use href="#ar"/></svg></a>
+        <a href="https://vk.com/cafekinza" target="_blank" rel="noopener"><div><b>ВКонтакте</b><span>Новости, акции и фото с праздников</span></div><svg class="ar"><use href="#ar"/></svg></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ft"><div class="wrap ft-in"><img src="img/logo.svg" alt="КинZa"><span>Семейное кафе грузинской кухни, Санкт-Петербург</span><span>© 2026 КинZa</span></div></footer>
+
+<script>
+(() => {
+const $ = s => document.querySelector(s);
+const nav = $("#nav"), bg = $("#burger");
+bg.addEventListener("click", () => { const o = !nav.classList.contains("open"); nav.classList.toggle("open", o); bg.setAttribute("aria-expanded", o); });
+nav.addEventListener("click", e => { if(e.target.closest("a")){ nav.classList.remove("open"); bg.setAttribute("aria-expanded", false); } });
+
+const M = [
+  {t:"Хинкали и закуски", img:"table", cap:"Хинкали, хачапури по-аджарски и закуски", items:[
+    ["Хинкали классические","Говядина и свинина с зеленью","400 г / 4 шт","440"],
+    ["Хинкали с бараниной","","400 г / 4 шт","540"],
+    ["Хинкали с сыром","","400 г / 4 шт","430"],
+    ["Мини-хинкали","С грибами и сыром в сливочном соусе","270 г / 3 шт","450"],
+    ["Красное лобио","Фасоль с луком, специями и зеленью","300 г","480"],
+    ["Долма","Голубцы в виноградных листьях","200 г","590"],
+    ["Аджапсандал","Рагу из баклажанов, томатов, кабачков и перца","250 г","490"],
+    ["Шампиньоны с сулугуни","Подаются на кеци","180 г","450"]]},
+  {t:"Хачапури", img:"megruli", cap:"Хачапури по-мегрельски", items:[
+    ["По-аджарски","Лодочка с сулугуни и яйцом","300 г","530"],
+    ["По-мегрельски","С сулугуни и запечённым сверху сыром","350 / 500 г","520 / 630"],
+    ["По-гурийски","Полумесяц с сулугуни и рубленым яйцом","350 г","550"],
+    ["По-царски","С сулугуни и запечёнными кусочками сыра","550 г","720"],
+    ["С грушей","Груша, горгонзола и грецкие орехи","400 г","670"],
+    ["Из слоёного теста","С сулугуни и тархуном","450 г","650"],
+    ["Кубдари с мясом","Свинина, телятина, лук и специи","500 г","690"],
+    ["Грузинский хлеб пури","Традиционный домашний хлеб","100 г","130"]]},
+  {t:"Мангал", img:"shashlyk", cap:"Шашлык из свиной шеи", items:[
+    ["Шашлык из свиной шеи","","200 г","620"],
+    ["Шашлык из куриного бедра","","200 г","600"],
+    ["Баранина на косточке","","200 г","730"],
+    ["Люля-кебаб из баранины","","220 г","710"],
+    ["Фирменный люля-кебаб","От шефа, с сулугуни · куриный / из баранины","240 г","640 / 740"],
+    ["Стейк из лосося на углях","","180 г","1050"],
+    ["Дорадо с лаймом на углях","","250 г","1050"],
+    ["Овощное ассорти на углях","Перец, томат, баклажан и картофель","450 г","560"]]},
+  {t:"Холодные блюда", img:"phali", cap:"Пхалеули — грузинское ассорти закусок", items:[
+    ["Пхалеули","Рулетики из баклажан, пхали из шпината, моркови и свёклы с ореховой пастой","250 г","620"],
+    ["Баклажаны с орехами","Рулетики с грецким орехом, чесноком и кинзой","150 г","490"],
+    ["Пхали из шпината","С грецким орехом, чесноком и специями","170 г","410"],
+    ["Сациви","Курица под ореховым соусом","220 г","490"],
+    ["Ассорти домашних сыров","Имеретинский, сулугуни, копчёный сулугуни","180 г","570"],
+    ["Домашние соленья","Капуста по-грузински, черемша, бурые томаты","200 г","530"],
+    ["Рулетики из языка по-грузински","С грибами и грецкими орехами","180 г","560"],
+    ["Ассорти мясное","Бастурма, буженина, говяжий язык","200 г","830"]]},
+  {t:"Салаты", img:"salad", cap:"Овощной салат по-грузински", items:[
+    ["Овощной по-грузински","Огурцы, томаты, красный лук, с орехами или без","220 г","470"],
+    ["Салат КинZa","Печёные баклажаны, перец, куриная грудка, ореховый соус","230 г","510"],
+    ["Хрустящий с говяжьим языком","Солёный огурец, лук фри, соус с хреном","210 г","530"],
+    ["С хрустящими баклажанами","Помидоры, сливочный сыр, сладкий чили","250 г","570"],
+    ["С баклажанами, креветками и фермерским сыром","","250 г","650"],
+    ["Фирменный с курицей","Микс-салат, пармезан, соус с тархуном","250 г","550"],
+    ["Цезарь с курицей","","270 г","560"],
+    ["Цезарь с креветками","","240 г","650"]]},
+  {t:"Супы и горячее", img:"odjahuri", cap:"Оджахури", items:[
+    ["Суп харчо","Говядина, томат, рис и специи","350 г","530"],
+    ["Борщ со сметаной","","350 г","530"],
+    ["Чахохбили","Курица в томатном соусе со специями","250 г","570"],
+    ["Чкмерули","Курица в сливочно-чесночном соусе","300 г","610"],
+    ["Оджахури","Свинина с картофелем, луком и специями","330 г","610"],
+    ["Чанахи","Баранина с овощами в горшочке","400 г","680"],
+    ["Чакапули","Баранина в белом вине с тархуном","250 г","650"],
+    ["Цыплёнок табака","","350 г","780"]]},
+  {t:"Десерты", img:"sweets", cap:"Ассорти грузинских сладостей", items:[
+    ["Ассорти грузинских сладостей","Медовик, пахлава, чурчхела и домашнее варенье","","670"],
+    ["Пахлава по-восточному","С шариком мороженого","","470"],
+    ["Медовик","Классический, со сливочным кремом","","420"],
+    ["Наполеон","Слоёные коржи, заварной крем","","420"],
+    ["Шоколадный флан","С ванильным мороженым","","430"],
+    ["Чернослив с солёной карамелью","И орехом пекан","","450"],
+    ["Чурчхела","Виноградный сок и грецкий орех","","290"],
+    ["Мацони с мёдом и орешками","","","270"]]}
+];
+const tabs = $("#tabs"), ml = $("#ml"), img = $("#mnImg"), cap = $("#mnCap");
+tabs.innerHTML = M.map((c, i) => `<button role="tab" data-i="${i}" aria-selected="${i === 0}">${c.t}</button>`).join("");
+function show(i){
+  const c = M[i];
+  ml.innerHTML = c.items.map(([n, d, w, p]) => `<div class="mi"><div class="mi-h"><b>${n}</b><i></i><span>${p} ₽</span></div>${d || w ? `<p>${[d, w].filter(Boolean).join(" · ")}</p>` : ""}</div>`).join("");
+  img.style.opacity = 0;
+  setTimeout(() => { img.src = `img/${c.img}.jpg`; img.alt = c.cap; cap.textContent = c.cap; img.style.opacity = 1; }, 150);
+  tabs.querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", +b.dataset.i === i));
+}
+tabs.addEventListener("click", e => { const b = e.target.closest("button"); if(b) show(+b.dataset.i); });
+show(0);
+})();
+</script>
+</body>
+</html>
